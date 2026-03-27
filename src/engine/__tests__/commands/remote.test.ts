@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { remote } from '../../commands/remote';
-import { buildState, makeCommit } from '../helpers';
+import { buildState } from '../helpers';
 
 const cmd = (args: string[]) => ({ raw: 'git remote', subcommand: 'remote', args, flags: {} });
 

@@ -1,0 +1,207 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0d1117;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 12px;
+  color: #8b949e;
+  font-family: monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.menuBtn {
+  background: none;
+  border: none;
+  color: #58a6ff;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 6px;
+}
+
+.menuBtn:hover {
+  text-decoration: underline;
+}
+
+.lessonList {
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lessonBtn {
+  display: flex;
+  flex-direction: column;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 12px 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+  gap: 4px;
+}
+
+.lessonBtn:hover {
+  border-color: #58a6ff;
+  background: #21262d;
+}
+
+.lessonName {
+  color: #c9d1d9;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.lessonDesc {
+  color: #8b949e;
+  font-size: 12px;
+}
+
+.content {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.progressDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.done {
+  background: #3fb950;
+}
+
+.active {
+  background: #58a6ff;
+  box-shadow: 0 0 0 3px rgba(88,166,255,0.25);
+}
+
+.pending {
+  background: #30363d;
+}
+
+.progressText {
+  font-size: 11px;
+  color: #8b949e;
+  margin-left: 4px;
+}
+
+.instruction {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.stepLabel {
+  font-size: 10px;
+  color: #58a6ff;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.instruction p {
+  color: #c9d1d9;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.hintBtn {
+  background: none;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  color: #8b949e;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 4px 10px;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.hintBtn:hover {
+  border-color: #58a6ff;
+  color: #58a6ff;
+}
+
+.hint {
+  margin-top: 10px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-left: 3px solid #58a6ff;
+  border-radius: 4px;
+  padding: 10px 14px;
+}
+
+.hint code {
+  font-family: monospace;
+  font-size: 12px;
+  color: #58a6ff;
+}
+
+.completed {
+  text-align: center;
+  padding: 32px 16px;
+}
+
+.completedIcon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.completed h3 {
+  color: #3fb950;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.completed p {
+  color: #8b949e;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.nextBtn {
+  background: #238636;
+  border: 1px solid #3fb950;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 8px 20px;
+  transition: background 0.15s;
+}
+
+.nextBtn:hover {
+  background: #2ea043;
+}

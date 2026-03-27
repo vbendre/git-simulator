@@ -1,0 +1,56 @@
+.graphContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0d1117;
+  overflow: hidden;
+}
+
+.graphHeader {
+  padding: 8px 16px;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+  flex-shrink: 0;
+}
+
+.graphTitle {
+  font-size: 12px;
+  color: #8b949e;
+  font-family: monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.graphScroll {
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #30363d transparent;
+}
+
+.svg {
+  display: block;
+}
+
+.emptyGraph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #8b949e;
+  text-align: center;
+  padding: 32px;
+}
+
+.emptyGraph p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.emptyGraph code {
+  font-family: monospace;
+  color: #58a6ff;
+  background: #21262d;
+  padding: 2px 6px;
+  border-radius: 4px;
+}

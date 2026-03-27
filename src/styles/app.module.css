@@ -1,0 +1,94 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: #0d1117;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: 42px;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-family: monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: #c9d1d9;
+  letter-spacing: -0.02em;
+}
+
+.logoAccent {
+  color: #f0c040;
+}
+
+.topBarActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.resetBtn {
+  background: none;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  color: #8b949e;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 4px 10px;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.resetBtn:hover {
+  border-color: #f85149;
+  color: #f85149;
+}
+
+.mainArea {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+}
+
+.splitWrapper {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+}
+
+.splitWrapper :global(.split) {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+  width: 100%;
+}
+
+.pane {
+  height: 100%;
+  overflow: hidden;
+}
+
+.rightPanes {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.rightTop {
+  flex: 1;
+  overflow: hidden;
+  border-bottom: 1px solid #30363d;
+}
+
+.rightBottom {
+  flex: 1;
+  overflow: hidden;
+}

@@ -19,7 +19,12 @@ export function Terminal() {
         <span className={styles.dot} style={{ background: '#ff5f57' }} />
         <span className={styles.dot} style={{ background: '#ffbd2e' }} />
         <span className={styles.dot} style={{ background: '#28ca41' }} />
-        <span className={styles.terminalTitle}>Terminal</span>
+        <span className={styles.terminalTitle}>
+          {branch ? `~/repo (${branch})` : 'Terminal'}
+        </span>
+        {history.length > 0 && (
+          <span className={styles.commandCount}>{history.length} cmd{history.length !== 1 ? 's' : ''}</span>
+        )}
       </div>
       <div className={styles.terminalBody}>
         <div className={styles.historyContainer}>

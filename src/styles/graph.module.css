@@ -2,30 +2,16 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: #0d1117;
+  background: transparent;
   overflow: hidden;
-}
-
-.graphHeader {
-  padding: 8px 16px;
-  background: #161b22;
-  border-bottom: 1px solid #30363d;
-  flex-shrink: 0;
-}
-
-.graphTitle {
-  font-size: 12px;
-  color: #8b949e;
-  font-family: monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .graphScroll {
   flex: 1;
   overflow: auto;
   scrollbar-width: thin;
-  scrollbar-color: #30363d transparent;
+  scrollbar-color: var(--border) transparent;
+  padding: 4px 0;
 }
 
 .svg {
@@ -37,20 +23,73 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: #8b949e;
-  text-align: center;
   padding: 32px;
 }
 
-.emptyGraph p {
-  font-size: 14px;
-  line-height: 1.6;
+.emptyCard {
+  background: var(--surface2);
+  border: 1px dashed var(--border-hi);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  text-align: center;
+  max-width: 240px;
 }
 
-.emptyGraph code {
-  font-family: monospace;
-  color: #58a6ff;
-  background: #21262d;
-  padding: 2px 6px;
-  border-radius: 4px;
+.emptyIcon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.emptyCard h4 {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.emptyCard p {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 4px;
+}
+
+.emptyCard code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--surface3);
+  padding: 2px 5px;
+  border-radius: var(--radius-sm);
+}
+
+.emptySteps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+  text-align: left;
+}
+
+.emptyStep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.stepNum {
+  background: var(--surface3);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }

@@ -3,7 +3,7 @@
   flex-direction: column;
   height: 100vh;
   overflow: hidden;
-  background: #0d1117;
+  background: var(--bg);
 }
 
 .topBar {
@@ -11,22 +11,60 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 16px;
-  height: 42px;
-  background: #161b22;
-  border-bottom: 1px solid #30363d;
+  height: 52px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
   flex-shrink: 0;
+  gap: 12px;
+}
+
+.logoArea {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logoIcon {
+  color: var(--green);
+  font-size: 18px;
+  line-height: 1;
 }
 
 .logo {
-  font-family: monospace;
-  font-size: 15px;
+  font-family: var(--font-mono);
+  font-size: 16px;
   font-weight: 700;
-  color: #c9d1d9;
-  letter-spacing: -0.02em;
+  color: var(--text);
+  letter-spacing: -0.03em;
 }
 
 .logoAccent {
-  color: #f0c040;
+  color: var(--yellow);
+}
+
+.topBarCenter {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.branchPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--purple);
+}
+
+.branchIcon {
+  color: var(--purple);
+  font-style: normal;
 }
 
 .topBarActions {
@@ -37,42 +75,42 @@
 
 .resetBtn {
   background: none;
-  border: 1px solid #30363d;
-  border-radius: 4px;
-  color: #8b949e;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
   cursor: pointer;
   font-size: 12px;
-  padding: 4px 10px;
-  transition: border-color 0.15s, color 0.15s;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  padding: 5px 12px;
+  transition: border-color 0.15s, color 0.15s, box-shadow 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .resetBtn:hover {
-  border-color: #f85149;
-  color: #f85149;
+  border-color: var(--red);
+  color: var(--red);
+  box-shadow: 0 0 0 1px rgba(248,113,113,.15);
 }
 
 .mainArea {
   flex: 1;
   overflow: hidden;
   display: flex;
-}
-
-.splitWrapper {
-  flex: 1;
-  overflow: hidden;
-  display: flex;
-}
-
-.splitWrapper :global(.split) {
-  display: flex;
-  flex-direction: row;
-  height: 100%;
-  width: 100%;
+  padding: 6px;
+  gap: 6px;
+  min-height: 0;
 }
 
 .pane {
   height: 100%;
   overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
 }
 
 .rightPanes {
@@ -80,15 +118,48 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
+  gap: 6px;
 }
 
 .rightTop {
   flex: 1;
   overflow: hidden;
-  border-bottom: 1px solid #30363d;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
 }
 
 .rightBottom {
   flex: 1;
   overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  height: 36px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.panelIcon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.panelLabel {
+  font-size: 11px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
 }

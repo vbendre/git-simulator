@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import type { GitState, GraphLayout, GraphNode, GraphEdge, SHA } from '../../engine/types';
 
-const ROW_HEIGHT = 64;
-const LANE_WIDTH = 52;
-const NODE_RADIUS = 10;
-const PADDING_TOP = 24;
+const ROW_HEIGHT = 72;
+const LANE_WIDTH = 56;
+const NODE_RADIUS = 12;
+const PADDING_TOP = 32;
 const PADDING_LEFT = 24;
 
 // Topological sort (Kahn's algorithm), most recent first

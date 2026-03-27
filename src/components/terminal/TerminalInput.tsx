@@ -38,7 +38,11 @@ export function TerminalInput({ onSubmit, currentBranch }: Props) {
       <span className={styles.prompt}>
         <span className={styles.promptDir}>~/repo</span>
         {currentBranch && (
-          <span className={styles.promptBranch}> ({currentBranch})</span>
+          <span className={styles.promptBranch}>
+            {' '}
+            <i className={styles.promptBranchIcon}>⎇</i>
+            {currentBranch}
+          </span>
         )}
         <span className={styles.promptSymbol}> $ </span>
       </span>

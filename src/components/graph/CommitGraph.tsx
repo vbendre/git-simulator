@@ -5,22 +5,28 @@ import { useGraphLayout, NODE_RADIUS } from './useGraphLayout';
 import type { GraphNode, GraphEdge } from '../../engine/types';
 import styles from '../../styles/graph.module.css';
 
-const LANE_COLORS = d3.schemeTableau10;
+// Design-system lane colors (vivid, distinct)
+const LANE_COLORS = [
+  '#60a5fa', // blue
+  '#a78bfa', // purple
+  '#34d399', // green
+  '#fb923c', // orange
+  '#22d3ee', // teal
+  '#fbbf24', // yellow
+  '#f472b6', // pink
+  '#818cf8', // indigo
+];
+
 const TRANSITION_MS = 400;
 
 function laneColor(lane: number): string {
   return LANE_COLORS[lane % LANE_COLORS.length];
 }
 
-function edgePath(
-  from: GraphNode,
-  to: GraphNode,
-): string {
+function edgePath(from: GraphNode, to: GraphNode): string {
   if (from.lane === to.lane) {
-    // Straight vertical line
     return `M ${from.x} ${from.y + NODE_RADIUS} L ${to.x} ${to.y - NODE_RADIUS}`;
   }
-  // Bezier curve for cross-lane edges
   const midY = (from.y + to.y) / 2;
   return `M ${from.x} ${from.y + NODE_RADIUS} C ${from.x} ${midY}, ${to.x} ${midY}, ${to.x} ${to.y - NODE_RADIUS}`;
 }
@@ -48,19 +54,20 @@ export function CommitGraph() {
       .enter()
       .append('path')
       .attr('fill', 'none')
-      .attr('stroke-width', 2)
+      .attr('stroke-width', 2.5)
       .attr('stroke', (d) => laneColor(nodeMap[d.fromSHA]?.lane ?? 0))
       .attr('opacity', 0)
       .attr('d', (d) => edgePath(nodeMap[d.fromSHA], nodeMap[d.toSHA]))
       .transition()
       .duration(TRANSITION_MS)
-      .attr('opacity', 1);
+      .attr('opacity', 0.7);
 
     edgeSel
       .transition()
       .duration(TRANSITION_MS)
       .attr('d', (d) => edgePath(nodeMap[d.fromSHA], nodeMap[d.toSHA]))
-      .attr('stroke', (d) => laneColor(nodeMap[d.fromSHA]?.lane ?? 0));
+      .attr('stroke', (d) => laneColor(nodeMap[d.fromSHA]?.lane ?? 0))
+      .attr('opacity', 0.7);
 
     edgeSel.exit().transition().duration(200).attr('opacity', 0).remove();
 
@@ -75,72 +82,89 @@ export function CommitGraph() {
       .append('g')
       .attr('class', 'commit-node')
       .attr('transform', (d) => `translate(${d.x}, ${d.y + 60})`)
-      .attr('opacity', 0);
+      .attr('opacity', 0)
+      .style('filter', (d) =>
+        d.isHead
+          ? `drop-shadow(0 0 8px #fbbf24)`
+          : `drop-shadow(0 0 6px ${laneColor(d.lane)})`,
+      );
 
-    // Circle
-    enterNodes
-      .append('circle')
-      .attr('r', NODE_RADIUS)
-      .attr('fill', (d) => laneColor(d.lane))
-      .attr('stroke', (d) => (d.isHead ? '#fff' : 'transparent'))
-      .attr('stroke-width', (d) => (d.isHead ? 3 : 0));
-
-    // HEAD ring
+    // Outer HEAD ring (gold, behind circle)
     enterNodes
       .filter((d) => d.isHead)
       .append('circle')
-      .attr('class', 'head-ring')
-      .attr('r', NODE_RADIUS + 4)
+      .attr('class', 'head-outer')
+      .attr('r', NODE_RADIUS + 5)
       .attr('fill', 'none')
-      .attr('stroke', '#f0c040')
+      .attr('stroke', '#fbbf24')
+      .attr('stroke-width', 2)
+      .attr('opacity', 0.6);
+
+    // Main circle
+    enterNodes
+      .append('circle')
+      .attr('r', (d) => (d.isHead ? NODE_RADIUS + 2 : NODE_RADIUS))
+      .attr('fill', (d) => laneColor(d.lane))
+      .attr('stroke', '#1a1d27')
       .attr('stroke-width', 2);
+
+    // Inner highlight dot
+    enterNodes
+      .append('circle')
+      .attr('r', (d) => (d.isHead ? 4 : 3))
+      .attr('fill', 'rgba(255,255,255,0.45)');
 
     // SHA label
     enterNodes
       .append('text')
       .attr('class', 'sha-label')
-      .attr('x', NODE_RADIUS + 8)
-      .attr('y', 4)
+      .attr('x', NODE_RADIUS + 10)
+      .attr('y', 3)
       .attr('font-size', '11px')
-      .attr('font-family', 'monospace')
-      .attr('fill', '#888')
+      .attr('font-family', 'JetBrains Mono, Fira Code, monospace')
+      .attr('fill', '#4e5a78')
       .text((d) => d.sha.slice(0, 7));
 
     // Commit message
     enterNodes
       .append('text')
       .attr('class', 'msg-label')
-      .attr('x', NODE_RADIUS + 8)
+      .attr('x', NODE_RADIUS + 10)
       .attr('y', 16)
       .attr('font-size', '12px')
-      .attr('font-family', 'system-ui, sans-serif')
-      .attr('fill', '#ccc')
-      .text((d) => d.commit.message.slice(0, 32) + (d.commit.message.length > 32 ? '…' : ''));
+      .attr('font-family', 'Inter, system-ui, sans-serif')
+      .attr('fill', '#94a3b8')
+      .text((d) => d.commit.message.slice(0, 30) + (d.commit.message.length > 30 ? '…' : ''));
 
-    // Branch badge(s)
+    // Branch badge pills
     enterNodes.each(function (d) {
       const g = d3.select(this);
-      let labelX = NODE_RADIUS + 8;
-      const labelY = -14;
+      let labelX = NODE_RADIUS + 10;
+      const labelY = -18;
       for (const label of d.labels) {
-        const isHead =
+        const isHEAD =
           gitState.HEAD.kind === 'branch' && gitState.HEAD.name === label;
-        const bg = isHead ? '#f0c040' : laneColor(d.lane);
-        const textWidth = label.length * 7 + 10;
+        const bg = isHEAD ? '#fbbf24' : laneColor(d.lane);
+        const textColor = isHEAD ? '#1a1d27' : '#0f1117';
+        const charWidth = 6.5;
+        const pillPad = 8;
+        const textWidth = label.length * charWidth + pillPad * 2;
+        const pillH = 16;
         g.append('rect')
           .attr('x', labelX)
-          .attr('y', labelY - 10)
+          .attr('y', labelY - pillH + 3)
           .attr('width', textWidth)
-          .attr('height', 14)
-          .attr('rx', 3)
+          .attr('height', pillH)
+          .attr('rx', pillH / 2)
           .attr('fill', bg)
-          .attr('opacity', 0.9);
+          .attr('opacity', 0.92);
         g.append('text')
-          .attr('x', labelX + 5)
-          .attr('y', labelY)
+          .attr('x', labelX + pillPad)
+          .attr('y', labelY - 2)
           .attr('font-size', '10px')
-          .attr('font-family', 'monospace')
-          .attr('fill', '#111')
+          .attr('font-family', 'JetBrains Mono, Fira Code, monospace')
+          .attr('font-weight', '600')
+          .attr('fill', textColor)
           .text(label);
         labelX += textWidth + 4;
       }
@@ -152,15 +176,19 @@ export function CommitGraph() {
       .attr('transform', (d) => `translate(${d.x}, ${d.y})`)
       .attr('opacity', 1);
 
-    // Update existing nodes
-    const allNodes = nodeSel.merge(enterNodes);
-    allNodes
+    // Update existing nodes position
+    nodeSel
+      .merge(enterNodes)
       .transition()
       .duration(TRANSITION_MS)
       .attr('transform', (d) => `translate(${d.x}, ${d.y})`);
 
-    // Update HEAD ring visibility
-    allNodes.select('circle').attr('stroke', (d) => (d.isHead ? '#fff' : 'transparent'));
+    // Update glow & HEAD ring on state change
+    nodeSel.style('filter', (d) =>
+      d.isHead
+        ? `drop-shadow(0 0 8px #fbbf24)`
+        : `drop-shadow(0 0 6px ${laneColor(d.lane)})`,
+    );
 
     nodeSel.exit().transition().duration(200).attr('opacity', 0).remove();
   }, [layout, gitState]);
@@ -168,11 +196,26 @@ export function CommitGraph() {
   if (layout.nodes.length === 0) {
     return (
       <div className={styles.graphContainer}>
-        <div className={styles.graphHeader}>
-          <span className={styles.graphTitle}>Commit Graph</span>
-        </div>
         <div className={styles.emptyGraph}>
-          <p>Run <code>git init</code> then make commits to see the graph</p>
+          <div className={styles.emptyCard}>
+            <div className={styles.emptyIcon}>🌿</div>
+            <h4>No commits yet</h4>
+            <p>Run these commands to get started:</p>
+            <div className={styles.emptySteps}>
+              <div className={styles.emptyStep}>
+                <span className={styles.stepNum}>1</span>
+                <code>git init</code>
+              </div>
+              <div className={styles.emptyStep}>
+                <span className={styles.stepNum}>2</span>
+                <code>git add .</code>
+              </div>
+              <div className={styles.emptyStep}>
+                <span className={styles.stepNum}>3</span>
+                <code>git commit -m "init"</code>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -180,9 +223,6 @@ export function CommitGraph() {
 
   return (
     <div className={styles.graphContainer}>
-      <div className={styles.graphHeader}>
-        <span className={styles.graphTitle}>Commit Graph</span>
-      </div>
       <div className={styles.graphScroll}>
         <svg
           ref={svgRef}

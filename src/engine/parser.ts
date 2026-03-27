@@ -9,10 +9,13 @@ const FLAG_ALIASES: Record<string, string> = {
   u: 'setUpstream',
   f: 'force',
   a: 'all',
-  n: 'dryRun',
+  N: 'dryRun',
   q: 'quiet',
   v: 'verbose',
 };
+
+// Short flags that are boolean — they never consume the next token as a value
+const BOOLEAN_SHORT_FLAGS = new Set(['b', 'd', 'D', 'f', 'a', 'N', 'q', 'v']);
 
 // Tokenise a raw command string, respecting single and double quotes
 function tokenise(raw: string): string[] {
@@ -84,8 +87,12 @@ export function parseCommand(raw: string): ParsedCommand | ParseError {
     } else if (tok.startsWith('-') && tok.length === 2) {
       const shortKey = tok[1];
       const longKey = FLAG_ALIASES[shortKey] ?? shortKey;
-      // -m "message" style
-      if (i + 1 < tokens.length && !tokens[i + 1].startsWith('-')) {
+      // Only consume the next token as a value for non-boolean flags (e.g. -m)
+      if (
+        !BOOLEAN_SHORT_FLAGS.has(shortKey) &&
+        i + 1 < tokens.length &&
+        !tokens[i + 1].startsWith('-')
+      ) {
         flags[longKey] = tokens[i + 1];
         i += 2;
       } else {

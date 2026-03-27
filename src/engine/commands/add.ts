@@ -5,7 +5,7 @@ import { generateSHA } from '../hash';
 export function add(state: GitState, cmd: ParsedCommand): CommandResult {
   if (!state.initialised) return errorResult(state, 'not a git repository', 'add');
 
-  const target = cmd.args[0] ?? cmd.flags['all'] ? '.' : null;
+  const target = cmd.args[0] ?? (cmd.flags['all'] ? '.' : null);
   if (!target) return errorResult(state, 'nothing specified, nothing added', 'add');
 
   const isAll = target === '.' || target === '-A' || cmd.flags['all'] === true;

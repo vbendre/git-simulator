@@ -1,73 +1,107 @@
-# React + TypeScript + Vite
+# gitsim
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive, browser-based Git simulator for learning git commands visually. Type real git commands into a terminal and watch a live animated commit graph update in real time — no installation, no real repository, no risk of breaking anything.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Interactive terminal** — type real git commands with history recall (↑↓ arrows)
+- **Live commit graph** — animated D3 graph with colored branch lanes, merge edges, HEAD indicator
+- **Educational feedback** — every command shows an explanation of what it does and why
+- **Guided lessons** — 5 structured lessons from first commit to cherry-picking
+- **Fully client-side** — no backend, no server, works offline after first load
 
-## React Compiler
+## Supported Commands
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Command | Description |
+|---|---|
+| `git init` | Initialize a new repository |
+| `git add <file>` / `git add .` | Stage files |
+| `git commit -m "<msg>"` | Create a commit |
+| `git branch [name]` | List or create branches |
+| `git checkout <branch>` / `-b <new>` | Switch or create branches |
+| `git merge <branch>` | Merge branches (fast-forward or merge commit) |
+| `git rebase <branch>` | Replay commits onto another branch |
+| `git cherry-pick <sha>` | Apply a specific commit to the current branch |
+| `git log` / `--oneline` | View commit history |
+| `git status` | Show working tree state |
+| `git diff` / `--cached` | Show unstaged or staged changes |
+| `git remote add/remove` | Manage remotes |
+| `git push <remote> <branch>` | Push to a remote |
+| `git fetch <remote>` | Fetch remote refs |
+| `git pull` | Fetch + merge |
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/vbendre/git-simulator.git
+cd git-simulator
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open [http://localhost:5173](http://localhost:5173).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Quick Start (in the simulator)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git init
+git add README.md
+git commit -m "initial commit"
+git branch feature
+git checkout feature
+git add app.ts
+git commit -m "add feature"
+git checkout main
+git merge feature
 ```
+
+## Lessons
+
+Select a lesson from the bottom-right panel to follow guided exercises:
+
+1. **Your First Commit** — init, add, commit
+2. **Working with Branches** — branch, checkout
+3. **Merging Branches** — merge with fast-forward and merge commits
+4. **Rebasing** — rebase for clean linear history
+5. **Cherry-Picking** — apply individual commits across branches
+
+## Development
+
+```bash
+npm run dev        # start dev server
+npm run build      # production build
+npm test           # run unit tests (144 tests)
+npm run test:watch # watch mode
+```
+
+## Architecture
+
+```
+src/
+├── engine/               # Pure TypeScript — zero React imports
+│   ├── types.ts          # Core data model (GitState, Commit, ParsedCommand, …)
+│   ├── parser.ts         # Command tokeniser
+│   ├── GitRepository.ts  # Pure helpers (resolveRef, findMergeBase, …)
+│   └── commands/         # One handler per git subcommand
+├── store/                # Zustand store — holds GitState + dispatch()
+├── components/
+│   ├── terminal/         # Terminal UI
+│   ├── graph/            # D3 commit graph + layout algorithm
+│   ├── education/        # Feedback panel + command explanations
+│   └── lessons/          # Guided lesson UI + lesson data
+└── styles/               # CSS modules
+```
+
+The engine is completely decoupled from React — all command handlers are pure functions `(GitState, ParsedCommand) → CommandResult`. The Zustand store is the only place that mutates state.
+
+## Tech Stack
+
+- [React 19](https://react.dev) + TypeScript
+- [Vite 8](https://vite.dev) — build tool
+- [D3 v7](https://d3js.org) — commit graph rendering
+- [Zustand](https://zustand-demo.pmnd.rs) — state management
+- [Vitest](https://vitest.dev) — unit tests (144 tests)
+
+## License
+
+MIT
